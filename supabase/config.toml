@@ -1,0 +1,3 @@
+# Local review placeholder; not the original hosted project.
+# Do not apply migrations without an explicit schema review.
+project_id = "sage-local-review"

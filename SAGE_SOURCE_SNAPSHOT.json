@@ -1,0 +1,801 @@
+{
+  "source": {
+    "provider": "Lovable",
+    "project": "sage-persona-health",
+    "commit": "88d98f43219abf12c1f6ac27f73a7a0cd4a194c2",
+    "sourceFileCount": 128,
+    "previousPrivateGithubCommit": "7875699866bf1e76eff05b1f3d128c7b1228d9f3"
+  },
+  "scope": "No live credentials, records, database connection, AI calls, deployment. Raw source was reviewed with conservative exclusions and local-only guards. Build not yet verified.",
+  "files": [
+    {
+      "path": ".env.example",
+      "sourceGitBlobSha": null,
+      "exportGitBlobSha": "31c684ba535a51a28eb41f5d140784365cb76c55",
+      "status": "review-only"
+    },
+    {
+      "path": ".gitignore",
+      "sourceGitBlobSha": "d24df8a769e2bd7dd6839f2a51f9e0114d2023c5",
+      "exportGitBlobSha": "56156a712954e21d6f9031005127e897e84ba140",
+      "status": "sanitized"
+    },
+    {
+      "path": ".prettierignore",
+      "sourceGitBlobSha": "be49b2655e2222e8a688f616a5c13500298801a0",
+      "exportGitBlobSha": "be49b2655e2222e8a688f616a5c13500298801a0",
+      "status": "exact"
+    },
+    {
+      "path": ".prettierrc",
+      "sourceGitBlobSha": "90abee2393e79dff7ec36856c94f662a263f0107",
+      "exportGitBlobSha": "90abee2393e79dff7ec36856c94f662a263f0107",
+      "status": "exact"
+    },
+    {
+      "path": "bun.lock",
+      "sourceGitBlobSha": "cf1f9e0d12e91c3a8f1beeac3fa2d70d4d1efa71",
+      "exportGitBlobSha": "cf1f9e0d12e91c3a8f1beeac3fa2d70d4d1efa71",
+      "status": "exact"
+    },
+    {
+      "path": "bunfig.toml",
+      "sourceGitBlobSha": "a85c15869852cfb983d95855ad5573dd5e29401b",
+      "exportGitBlobSha": "a85c15869852cfb983d95855ad5573dd5e29401b",
+      "status": "exact"
+    },
+    {
+      "path": "components.json",
+      "sourceGitBlobSha": "f0817a84e832a693e7a79a911efe0b081bd97e06",
+      "exportGitBlobSha": "f0817a84e832a693e7a79a911efe0b081bd97e06",
+      "status": "exact"
+    },
+    {
+      "path": "eslint.config.js",
+      "sourceGitBlobSha": "be4075bd5e14ae3e6420613f789c3fc8bbeda819",
+      "exportGitBlobSha": "be4075bd5e14ae3e6420613f789c3fc8bbeda819",
+      "status": "exact"
+    },
+    {
+      "path": "package.json",
+      "sourceGitBlobSha": "6c892d0a11c236459b925f9173b33593e249bae7",
+      "exportGitBlobSha": "6c892d0a11c236459b925f9173b33593e249bae7",
+      "status": "exact"
+    },
+    {
+      "path": "README.md",
+      "sourceGitBlobSha": null,
+      "exportGitBlobSha": "d88d1f9c59dcae4d3f2fafb80661c8e2da292f87",
+      "status": "review-only"
+    },
+    {
+      "path": "src/assets/ramble-mic.png",
+      "sourceGitBlobSha": null,
+      "exportGitBlobSha": "8f76dc615e62ac36c2d6a6e4257a1c7a964afede",
+      "status": "fallback from earlier GitHub commit; Lovable binary parity unverified"
+    },
+    {
+      "path": "src/components/botanical/index.tsx",
+      "sourceGitBlobSha": "1d8148f02aaff4b41a0846330f8eddbf618f7d1e",
+      "exportGitBlobSha": "1d8148f02aaff4b41a0846330f8eddbf618f7d1e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/RambleMic.tsx",
+      "sourceGitBlobSha": "75fe7dede721d63e0a8a42503d61c38b04228e7f",
+      "exportGitBlobSha": "75fe7dede721d63e0a8a42503d61c38b04228e7f",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/AlertModal.tsx",
+      "sourceGitBlobSha": "a3ee79eb35ccf5b956c7fc6e635b130e7ee6cdd5",
+      "exportGitBlobSha": "a3ee79eb35ccf5b956c7fc6e635b130e7ee6cdd5",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/ApprovalCard.tsx",
+      "sourceGitBlobSha": "2b6769611e31396bd0fd641aeb95634812f8b20a",
+      "exportGitBlobSha": "2b6769611e31396bd0fd641aeb95634812f8b20a",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/Celebration.tsx",
+      "sourceGitBlobSha": "b10c978db1ee8f7f11b6dfe053803e696603be5c",
+      "exportGitBlobSha": "b10c978db1ee8f7f11b6dfe053803e696603be5c",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/ConditionCard.tsx",
+      "sourceGitBlobSha": "b9075edb48ead70145348414dd43382f979e9f22",
+      "exportGitBlobSha": "b9075edb48ead70145348414dd43382f979e9f22",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/ConditionEditSheet.tsx",
+      "sourceGitBlobSha": "f578086ed6b5ca0d21bafb222eb5ef17e591833b",
+      "exportGitBlobSha": "f578086ed6b5ca0d21bafb222eb5ef17e591833b",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/FAB.tsx",
+      "sourceGitBlobSha": "ba6a1140803fac9d9bbb33571082f6d32d859e41",
+      "exportGitBlobSha": "ba6a1140803fac9d9bbb33571082f6d32d859e41",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/Heatmap.tsx",
+      "sourceGitBlobSha": "a343e6dc5f4d905b6019fbfd76f49f42592ed561",
+      "exportGitBlobSha": "a343e6dc5f4d905b6019fbfd76f49f42592ed561",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/HomeAlerts.tsx",
+      "sourceGitBlobSha": "819bb162765cfc7d6f31ce056328b64cfcc77108",
+      "exportGitBlobSha": "3ea02f73d1323e9e8ffef6622210d066cf2db297",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/components/sage/primitives.tsx",
+      "sourceGitBlobSha": "8e096f78cc405535050665e04838c53313e92803",
+      "exportGitBlobSha": "8e096f78cc405535050665e04838c53313e92803",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/RambleButton.tsx",
+      "sourceGitBlobSha": "14a73afaafd02248704238654b13c8549ba4e98a",
+      "exportGitBlobSha": "14a73afaafd02248704238654b13c8549ba4e98a",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/RambleWave.tsx",
+      "sourceGitBlobSha": "d86c3b039807f1a76c74b7171acc7958ddb89448",
+      "exportGitBlobSha": "d86c3b039807f1a76c74b7171acc7958ddb89448",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/StreakPill.tsx",
+      "sourceGitBlobSha": "d21467c7fe18b4684e0fcd1b98f072e49bbdfb34",
+      "exportGitBlobSha": "d21467c7fe18b4684e0fcd1b98f072e49bbdfb34",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/sage/TopBar.tsx",
+      "sourceGitBlobSha": "ca458f6471c64a0e8b803d78be21a187bfb6aeba",
+      "exportGitBlobSha": "ca458f6471c64a0e8b803d78be21a187bfb6aeba",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "sourceGitBlobSha": "16ee9004561ab0de3cc53789d5265cba511c8570",
+      "exportGitBlobSha": "16ee9004561ab0de3cc53789d5265cba511c8570",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "sourceGitBlobSha": "072a66562e9d94e33ccaf32d27c8efe3a52e7c32",
+      "exportGitBlobSha": "072a66562e9d94e33ccaf32d27c8efe3a52e7c32",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/alert.tsx",
+      "sourceGitBlobSha": "cd0a0627702e492c3f02607dbc77025999c5ed13",
+      "exportGitBlobSha": "cd0a0627702e492c3f02607dbc77025999c5ed13",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "sourceGitBlobSha": "c9e6f4bf9e1c01d6d7022b53e68438e61746c86c",
+      "exportGitBlobSha": "c9e6f4bf9e1c01d6d7022b53e68438e61746c86c",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "sourceGitBlobSha": "7904926b9d89e90f6e9a3a9dad2abeed5af99c2e",
+      "exportGitBlobSha": "7904926b9d89e90f6e9a3a9dad2abeed5af99c2e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "sourceGitBlobSha": "3aabd17e73034f71efdd2f301f8a81ab8cdae23c",
+      "exportGitBlobSha": "3aabd17e73034f71efdd2f301f8a81ab8cdae23c",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/breadcrumb.tsx",
+      "sourceGitBlobSha": "94eb6291a6f26846562a63438b3c49595e9bff25",
+      "exportGitBlobSha": "94eb6291a6f26846562a63438b3c49595e9bff25",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sourceGitBlobSha": "bc3bc9f6bbefc3155d1f4d053ff58f9b8662edbe",
+      "exportGitBlobSha": "bc3bc9f6bbefc3155d1f4d053ff58f9b8662edbe",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/calendar.tsx",
+      "sourceGitBlobSha": "781f8853f2a4044c305cc862f832a2b01d41d3d7",
+      "exportGitBlobSha": "781f8853f2a4044c305cc862f832a2b01d41d3d7",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "sourceGitBlobSha": "d886b020243248cee648b14274a763b325a3bc55",
+      "exportGitBlobSha": "d886b020243248cee648b14274a763b325a3bc55",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/carousel.tsx",
+      "sourceGitBlobSha": "5dd7455702b2fb2c9561dd3b1ed700210ef3be3d",
+      "exportGitBlobSha": "5dd7455702b2fb2c9561dd3b1ed700210ef3be3d",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/chart.tsx",
+      "sourceGitBlobSha": "f27e7ca5343ccc102441afeb45ef946e1d504944",
+      "exportGitBlobSha": "f27e7ca5343ccc102441afeb45ef946e1d504944",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "sourceGitBlobSha": "f01d47c865e9ce28610b16bfa4021a88beebec3e",
+      "exportGitBlobSha": "f01d47c865e9ce28610b16bfa4021a88beebec3e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/collapsible.tsx",
+      "sourceGitBlobSha": "cb003d17563549c97d3d349477c0aa073b2244aa",
+      "exportGitBlobSha": "cb003d17563549c97d3d349477c0aa073b2244aa",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/command.tsx",
+      "sourceGitBlobSha": "dc859d7281e5b4fef5a2b71ea30459e0745003a8",
+      "exportGitBlobSha": "dc859d7281e5b4fef5a2b71ea30459e0745003a8",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/context-menu.tsx",
+      "sourceGitBlobSha": "bad5ecec471b1fffa49c1f23a43f4d69ebb4edb3",
+      "exportGitBlobSha": "bad5ecec471b1fffa49c1f23a43f4d69ebb4edb3",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "sourceGitBlobSha": "8ed559e3d6f2ab5f0d0287f56c63fbcd48a47b87",
+      "exportGitBlobSha": "8ed559e3d6f2ab5f0d0287f56c63fbcd48a47b87",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/drawer.tsx",
+      "sourceGitBlobSha": "33533cc7600c40d506a3d308d16ef25f95af3e9d",
+      "exportGitBlobSha": "33533cc7600c40d506a3d308d16ef25f95af3e9d",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "sourceGitBlobSha": "f11da936afd13d3036831b96e8d36f62bf2b81de",
+      "exportGitBlobSha": "f11da936afd13d3036831b96e8d36f62bf2b81de",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/form.tsx",
+      "sourceGitBlobSha": "4d15828dac1306f42581c2aa2aa45d04c65522db",
+      "exportGitBlobSha": "4d15828dac1306f42581c2aa2aa45d04c65522db",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/hover-card.tsx",
+      "sourceGitBlobSha": "36f3b7976293638d6c1eef6c426847107dbf766f",
+      "exportGitBlobSha": "36f3b7976293638d6c1eef6c426847107dbf766f",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "sourceGitBlobSha": "95d1f4c303a394a313c79f27184456bef5d99ae5",
+      "exportGitBlobSha": "95d1f4c303a394a313c79f27184456bef5d99ae5",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "sourceGitBlobSha": "7db524115c08e80b10d5282d1bb504b06b238d17",
+      "exportGitBlobSha": "7db524115c08e80b10d5282d1bb504b06b238d17",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "sourceGitBlobSha": "392197c3b43d69a9b426d49dec06d32ff53ea8d4",
+      "exportGitBlobSha": "392197c3b43d69a9b426d49dec06d32ff53ea8d4",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/menubar.tsx",
+      "sourceGitBlobSha": "5c9eb98d5eaca6f6da74f71e73893c739da6cb3e",
+      "exportGitBlobSha": "5c9eb98d5eaca6f6da74f71e73893c739da6cb3e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/navigation-menu.tsx",
+      "sourceGitBlobSha": "94b2ecc95158b20a18bd986d1313558a128c480f",
+      "exportGitBlobSha": "94b2ecc95158b20a18bd986d1313558a128c480f",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "sourceGitBlobSha": "f8cd41fbaad75c338aec493b5c750b65f95845c5",
+      "exportGitBlobSha": "f8cd41fbaad75c338aec493b5c750b65f95845c5",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "sourceGitBlobSha": "dc78a209bbda251914e8ee4633c303ba55a59d2c",
+      "exportGitBlobSha": "dc78a209bbda251914e8ee4633c303ba55a59d2c",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "sourceGitBlobSha": "1741cd2f42b7b3c7edcabee07c06e8750556f5ed",
+      "exportGitBlobSha": "1741cd2f42b7b3c7edcabee07c06e8750556f5ed",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "sourceGitBlobSha": "38a1a6629d76c4a6f445eb85aa8c6d485b9c064a",
+      "exportGitBlobSha": "38a1a6629d76c4a6f445eb85aa8c6d485b9c064a",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/resizable.tsx",
+      "sourceGitBlobSha": "02e9460e72e5e0afa5f71264f0fcd4a16d021aea",
+      "exportGitBlobSha": "02e9460e72e5e0afa5f71264f0fcd4a16d021aea",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "sourceGitBlobSha": "69febe58466d6309bdfc74bdca456c7aac448f79",
+      "exportGitBlobSha": "69febe58466d6309bdfc74bdca456c7aac448f79",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "sourceGitBlobSha": "3fdfc929eb90d4f33e2591e94cdfb2278d1b5c38",
+      "exportGitBlobSha": "3fdfc929eb90d4f33e2591e94cdfb2278d1b5c38",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "sourceGitBlobSha": "5f5966c41731e846b2bc97de315471ea605ffe86",
+      "exportGitBlobSha": "5f5966c41731e846b2bc97de315471ea605ffe86",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "sourceGitBlobSha": "0aedeb766169d085f3b4bb72e80eac6fe552b971",
+      "exportGitBlobSha": "0aedeb766169d085f3b4bb72e80eac6fe552b971",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/sidebar.tsx",
+      "sourceGitBlobSha": "3922680246adfbcdc91110f779eea0b291222a54",
+      "exportGitBlobSha": "3922680246adfbcdc91110f779eea0b291222a54",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "sourceGitBlobSha": "6d9a616758e39fcbc07480484a308ffb9d9fba5d",
+      "exportGitBlobSha": "6d9a616758e39fcbc07480484a308ffb9d9fba5d",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "sourceGitBlobSha": "e56622ad7eec5f4e98dc870f745c2e066c66f10e",
+      "exportGitBlobSha": "e56622ad7eec5f4e98dc870f745c2e066c66f10e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "sourceGitBlobSha": "7a214692adeeea9cfe4acd8659b1b7e0fd4f756f",
+      "exportGitBlobSha": "7a214692adeeea9cfe4acd8659b1b7e0fd4f756f",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "sourceGitBlobSha": "6338184e11d92961b4dfd06f151ce5ada7dd838c",
+      "exportGitBlobSha": "6338184e11d92961b4dfd06f151ce5ada7dd838c",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "sourceGitBlobSha": "49d2d5c7c3e9d2d43fb2a2e423c751ec77da4279",
+      "exportGitBlobSha": "49d2d5c7c3e9d2d43fb2a2e423c751ec77da4279",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "sourceGitBlobSha": "6047b50eb6db8395f79c666e488d71881155d97e",
+      "exportGitBlobSha": "6047b50eb6db8395f79c666e488d71881155d97e",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "sourceGitBlobSha": "29330b61811cf9aaac31a94f981728f898229bd5",
+      "exportGitBlobSha": "29330b61811cf9aaac31a94f981728f898229bd5",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/toggle-group.tsx",
+      "sourceGitBlobSha": "d2c9f8ee385d50f14ca51f63db9cad9b92accd47",
+      "exportGitBlobSha": "d2c9f8ee385d50f14ca51f63db9cad9b92accd47",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/toggle.tsx",
+      "sourceGitBlobSha": "9d146b6a1051516735339895093cbcbcfeb9a3e8",
+      "exportGitBlobSha": "9d146b6a1051516735339895093cbcbcfeb9a3e8",
+      "status": "exact"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "sourceGitBlobSha": "07e55fafdcf32ee9a57164a07c89422e61c6ac2e",
+      "exportGitBlobSha": "07e55fafdcf32ee9a57164a07c89422e61c6ac2e",
+      "status": "exact"
+    },
+    {
+      "path": "src/hooks/use-auth.tsx",
+      "sourceGitBlobSha": "c6617412030fe0ced34bb6e65541e82f8519d56e",
+      "exportGitBlobSha": "c6617412030fe0ced34bb6e65541e82f8519d56e",
+      "status": "exact"
+    },
+    {
+      "path": "src/hooks/use-mobile.tsx",
+      "sourceGitBlobSha": "502fd323934501eab408a396a9ae4a07c0ae3560",
+      "exportGitBlobSha": "502fd323934501eab408a396a9ae4a07c0ae3560",
+      "status": "exact"
+    },
+    {
+      "path": "src/integrations/supabase/auth-attacher.ts",
+      "sourceGitBlobSha": "5bc57b798847727bc6af008e343d85fa9be1c3fb",
+      "exportGitBlobSha": "5bc57b798847727bc6af008e343d85fa9be1c3fb",
+      "status": "exact"
+    },
+    {
+      "path": "src/integrations/supabase/auth-middleware.ts",
+      "sourceGitBlobSha": "713f8976ec1a2d5167a46fb4da4bf67231fdad57",
+      "exportGitBlobSha": "c9d80310b196bc30c5291fa97c6f34ec5afffd1c",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/integrations/supabase/client.server.ts",
+      "sourceGitBlobSha": "ceffc0fade460fbeef4d47eb94111decfc3749dd",
+      "exportGitBlobSha": "f0204e0bd5e3572ca0239a26806a7b7a914e4a9f",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/integrations/supabase/client.ts",
+      "sourceGitBlobSha": "be2c6afe62b47a1c3a8578f4d867b8411db93d3d",
+      "exportGitBlobSha": "794247e96b436c7737ee723003013e6b536ce63f",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/integrations/supabase/local-review.ts",
+      "sourceGitBlobSha": null,
+      "exportGitBlobSha": "af99087d0caff0b135aedf738b6be53dcd2fc39b",
+      "status": "review-only"
+    },
+    {
+      "path": "src/integrations/supabase/types.ts",
+      "sourceGitBlobSha": "6417fe78ecaf784dc824c70943b010e862afbabb",
+      "exportGitBlobSha": "6417fe78ecaf784dc824c70943b010e862afbabb",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/activities.functions.ts",
+      "sourceGitBlobSha": "e9d1d1f77fafd553214d01efb1e20f9c77d8798f",
+      "exportGitBlobSha": "e9d1d1f77fafd553214d01efb1e20f9c77d8798f",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/ai.server.ts",
+      "sourceGitBlobSha": "37fe1826f8e2b00a02187d9021e05ac1b16ebc60",
+      "exportGitBlobSha": "153ca70c545279ff4305b0852c62f331f93ba36e",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/lib/chat.functions.ts",
+      "sourceGitBlobSha": "5b130dcc70d7eeefc542ff964bb0bccfd60963e8",
+      "exportGitBlobSha": "5b130dcc70d7eeefc542ff964bb0bccfd60963e8",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/checkin.functions.ts",
+      "sourceGitBlobSha": "ad01938152efbc4ea97e242568bb6121fb95eb87",
+      "exportGitBlobSha": "ad01938152efbc4ea97e242568bb6121fb95eb87",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/condition-recovery.ts",
+      "sourceGitBlobSha": "8125cfd84acb19c84ee51d196e08f7477cdbcd82",
+      "exportGitBlobSha": "8125cfd84acb19c84ee51d196e08f7477cdbcd82",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/conditions.functions.ts",
+      "sourceGitBlobSha": "de82336df7fcb62dc5791aa64562ac17507f7153",
+      "exportGitBlobSha": "de82336df7fcb62dc5791aa64562ac17507f7153",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/dashboard.functions.ts",
+      "sourceGitBlobSha": "a04e1e6b0f1943a167940df5864dcfe5ef4ae2d5",
+      "exportGitBlobSha": "a04e1e6b0f1943a167940df5864dcfe5ef4ae2d5",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/documents.functions.ts",
+      "sourceGitBlobSha": "c05d2c1661f29b883c46ba26865e3eb10a5a152a",
+      "exportGitBlobSha": "c05d2c1661f29b883c46ba26865e3eb10a5a152a",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/error-capture.ts",
+      "sourceGitBlobSha": "171c9b5800c5b17efc0598eae4c760b3778021e6",
+      "exportGitBlobSha": "171c9b5800c5b17efc0598eae4c760b3778021e6",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/error-page.ts",
+      "sourceGitBlobSha": "725235ce7bdf496daf2d870148978939f4f40a9b",
+      "exportGitBlobSha": "725235ce7bdf496daf2d870148978939f4f40a9b",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/notifications.functions.ts",
+      "sourceGitBlobSha": "911ce59cb3a8f769cc7a3c94970d1112ba242d88",
+      "exportGitBlobSha": "911ce59cb3a8f769cc7a3c94970d1112ba242d88",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/profile.functions.ts",
+      "sourceGitBlobSha": "a01714188ec7fa78fa7a5540e4e5917491159d82",
+      "exportGitBlobSha": "a01714188ec7fa78fa7a5540e4e5917491159d82",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/ramble-parse.ts",
+      "sourceGitBlobSha": "58b67d94f43d98f59870e84028ca25c262901603",
+      "exportGitBlobSha": "58b67d94f43d98f59870e84028ca25c262901603",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/ramble.functions.ts",
+      "sourceGitBlobSha": "3ced0d48ab58035e9f47be48ab98cda4cde3e764",
+      "exportGitBlobSha": "3ced0d48ab58035e9f47be48ab98cda4cde3e764",
+      "status": "exact"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "sourceGitBlobSha": "a5ef193506d07d0459fec4f187af08283094d7c8",
+      "exportGitBlobSha": "a5ef193506d07d0459fec4f187af08283094d7c8",
+      "status": "exact"
+    },
+    {
+      "path": "src/router.tsx",
+      "sourceGitBlobSha": "e267a8a1dbb01c353f297813e17efc1adb36f7b9",
+      "exportGitBlobSha": "e267a8a1dbb01c353f297813e17efc1adb36f7b9",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sourceGitBlobSha": "6051263e2469649854fa0d32a00a7602d70f9dd0",
+      "exportGitBlobSha": "b44330f98f5ec534bae9d80e0aa3adfb2f246524",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/routes/_authenticated.ask.tsx",
+      "sourceGitBlobSha": "3a1fd2c6416db6d3f707be8f1d4ec19bec08ab53",
+      "exportGitBlobSha": "3a1fd2c6416db6d3f707be8f1d4ec19bec08ab53",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.check-in.tsx",
+      "sourceGitBlobSha": "b9c07c662d87a8396cc26cccf32a09e9c1fc1442",
+      "exportGitBlobSha": "b9c07c662d87a8396cc26cccf32a09e9c1fc1442",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.conditions.tsx",
+      "sourceGitBlobSha": "f2dbca12fa96369eea49405ebbf418f72ddd0959",
+      "exportGitBlobSha": "f2dbca12fa96369eea49405ebbf418f72ddd0959",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.documents.tsx",
+      "sourceGitBlobSha": "41b8284cbbebc16f90aa1f2651c404309beb2456",
+      "exportGitBlobSha": "41b8284cbbebc16f90aa1f2651c404309beb2456",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.health.tsx",
+      "sourceGitBlobSha": "a26631b468c84b424d38568534b3176a06fe081b",
+      "exportGitBlobSha": "a26631b468c84b424d38568534b3176a06fe081b",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.history.tsx",
+      "sourceGitBlobSha": "f37757c8932bc62b2ef25ebd6ddaa4603d620faf",
+      "exportGitBlobSha": "f37757c8932bc62b2ef25ebd6ddaa4603d620faf",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.home.tsx",
+      "sourceGitBlobSha": "6bf7831b8f8203ef32bb150e76206b6ed2a5ff5b",
+      "exportGitBlobSha": "6bf7831b8f8203ef32bb150e76206b6ed2a5ff5b",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.ramble.tsx",
+      "sourceGitBlobSha": "35bc0732d5c65df34371984e73ba65492d4a0394",
+      "exportGitBlobSha": "35bc0732d5c65df34371984e73ba65492d4a0394",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.record.tsx",
+      "sourceGitBlobSha": "5bb0b2f682aefc8d5d94241b78734c4a38515fb3",
+      "exportGitBlobSha": "5bb0b2f682aefc8d5d94241b78734c4a38515fb3",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.schedule.tsx",
+      "sourceGitBlobSha": "001a4c058ab1e7deba15364378dd5bbeca8dd736",
+      "exportGitBlobSha": "001a4c058ab1e7deba15364378dd5bbeca8dd736",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.settings.tsx",
+      "sourceGitBlobSha": "dd2c1909a0bb31c18ea6d47778ba1738463345c6",
+      "exportGitBlobSha": "dd2c1909a0bb31c18ea6d47778ba1738463345c6",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.tsx",
+      "sourceGitBlobSha": "54fb68ab18bbce9ecd1c6ef9657de33ef7400bd8",
+      "exportGitBlobSha": "54fb68ab18bbce9ecd1c6ef9657de33ef7400bd8",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/_authenticated.visits.tsx",
+      "sourceGitBlobSha": "508e86084323f55eca3c14c3787c3de434113533",
+      "exportGitBlobSha": "508e86084323f55eca3c14c3787c3de434113533",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/auth.callback.tsx",
+      "sourceGitBlobSha": "76098a41257d8e9d9a96e123f57e0e0483d49c2c",
+      "exportGitBlobSha": "76098a41257d8e9d9a96e123f57e0e0483d49c2c",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "sourceGitBlobSha": "b168aca32a33d380d1c684384821999f719608a9",
+      "exportGitBlobSha": "b168aca32a33d380d1c684384821999f719608a9",
+      "status": "exact"
+    },
+    {
+      "path": "src/routes/login.tsx",
+      "sourceGitBlobSha": "5e37dcb29cfd9e241cb7b714b78aac4ef67fe7cf",
+      "exportGitBlobSha": "72483042b259a55a0b32cc0816244eaba0f7e1e5",
+      "status": "sanitized"
+    },
+    {
+      "path": "src/routes/onboarding.tsx",
+      "sourceGitBlobSha": "1bbb27e6f09b6f32758ba48d00acb917bfe83ccb",
+      "exportGitBlobSha": "1bbb27e6f09b6f32758ba48d00acb917bfe83ccb",
+      "status": "exact"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "sourceGitBlobSha": "55af277a22d64792f97bea6fe4017f01c550ab2b",
+      "exportGitBlobSha": "55af277a22d64792f97bea6fe4017f01c550ab2b",
+      "status": "exact"
+    },
+    {
+      "path": "src/server.ts",
+      "sourceGitBlobSha": "2451322a896058fb36a94bf3a1f41b5874f7b4fc",
+      "exportGitBlobSha": "2451322a896058fb36a94bf3a1f41b5874f7b4fc",
+      "status": "exact"
+    },
+    {
+      "path": "src/start.ts",
+      "sourceGitBlobSha": "8109b9008a0c417d0049995541c9a052ac372498",
+      "exportGitBlobSha": "8109b9008a0c417d0049995541c9a052ac372498",
+      "status": "exact"
+    },
+    {
+      "path": "src/styles.css",
+      "sourceGitBlobSha": "ddec85350bad0a060f0f9cefa320ddf75e906fa7",
+      "exportGitBlobSha": "ddec85350bad0a060f0f9cefa320ddf75e906fa7",
+      "status": "exact"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sourceGitBlobSha": null,
+      "exportGitBlobSha": "f03c468a55e9f040d6708766ebe89076da93c328",
+      "status": "review-only"
+    },
+    {
+      "path": "supabase/migrations/20260524030033_43cb571c-6ee9-4bd9-96b3-a1771b527608.sql",
+      "sourceGitBlobSha": "9f9da257b2f98c3f7c4e74aa25b94eb00da3ea43",
+      "exportGitBlobSha": "9f9da257b2f98c3f7c4e74aa25b94eb00da3ea43",
+      "status": "exact"
+    },
+    {
+      "path": "supabase/migrations/20260524030055_70a0633e-dd89-47a8-a8dc-76cb8d8da19c.sql",
+      "sourceGitBlobSha": "aab4eae70b275327f12a6d7980189f59646160c3",
+      "exportGitBlobSha": "aab4eae70b275327f12a6d7980189f59646160c3",
+      "status": "exact"
+    },
+    {
+      "path": "supabase/migrations/20260524050134_c61674e3-db12-4bcb-a320-f6cb3f6df744.sql",
+      "sourceGitBlobSha": "946f8826b2f274a637bfda21cb5efc47bb95cef9",
+      "exportGitBlobSha": "946f8826b2f274a637bfda21cb5efc47bb95cef9",
+      "status": "exact"
+    },
+    {
+      "path": "supabase/migrations/20260524061500_b3023cd3-595c-4694-8b81-0ee4f52b347c.sql",
+      "sourceGitBlobSha": "b8d7ef0b2d3043f7c72fe65a375dc8be8f6721b7",
+      "exportGitBlobSha": "c573b2526feeec4eb02eb174bebcf2977ef40246",
+      "status": "sanitized"
+    },
+    {
+      "path": "supabase/migrations/20260524061519_2618d4cf-5caf-44ca-b21c-a8b7d7841c0a.sql",
+      "sourceGitBlobSha": "49b62e7671d3b18a77eb39c2374351df8afd830d",
+      "exportGitBlobSha": "49b62e7671d3b18a77eb39c2374351df8afd830d",
+      "status": "exact"
+    },
+    {
+      "path": "supabase/migrations/20260524064327_b0a9125a-0397-460c-a48b-5369a692445b.sql",
+      "sourceGitBlobSha": "be57ea30f878230114cf9a253215c14b19155653",
+      "exportGitBlobSha": "be57ea30f878230114cf9a253215c14b19155653",
+      "status": "exact"
+    },
+    {
+      "path": "tsconfig.json",
+      "sourceGitBlobSha": "533d40171d4cbc61370abbffca39ba9256ad5927",
+      "exportGitBlobSha": "533d40171d4cbc61370abbffca39ba9256ad5927",
+      "status": "exact"
+    },
+    {
+      "path": "vite.config.ts",
+      "sourceGitBlobSha": "6c77de3d4d90dd49f736213f5870fb79351df699",
+      "exportGitBlobSha": "6c77de3d4d90dd49f736213f5870fb79351df699",
+      "status": "exact"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "sourceGitBlobSha": "ebb5721c9fa8183ae5d141220409364a462a6a52",
+      "exportGitBlobSha": "6ceb36894b97517e545f22643fa9a4a7adc111ae",
+      "status": "sanitized"
+    }
+  ],
+  "exclusions": [
+    {
+      "path": ".env",
+      "reason": "Never read or transferred; replaced by blank local-only .env.example"
+    },
+    {
+      "path": ".lovable/plan.md",
+      "reason": "Internal project planning/possible private material; not imported"
+    },
+    {
+      "path": ".lovable/project.json",
+      "reason": "Original Lovable project identifier/integration metadata; not imported"
+    },
+    {
+      "path": "supabase/config.toml",
+      "reason": "Original hosted project configuration not read; replaced with local-only placeholder"
+    }
+  ],
+  "githubOnlyNotImported": [
+    "src/components/FAB.tsx"
+  ]
+}
