@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>Sage · Your visit companion</title>
+<style>*{box-sizing:border-box}
+:root{
+  color-scheme:light;--bg:#f7f7ef;--card:#fffef8;--ink:#0c3227;--soft:#476457;--line:#d3e0d5;
+  --accent:#076850;--primary:#084e3b;--paper:#e2f0e7;--on:#fffef8;--gold:#fae7a8;
+  --alert:#943d23;--control:#86a393;--focus:#b24915;--rail:#a0bfae;--shadow:0 6px 24px #10311c08;
+  --display:Georgia,"Times New Roman",serif;--ease:cubic-bezier(.22,.8,.2,1);
+  background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;
+}
+:root[data-dark]{
+  color-scheme:dark;--bg:#0d211c;--card:#162e26;--ink:#edf6ea;--soft:#b0cabb;--line:#355447;
+  --accent:#96dfba;--primary:#a0dfbf;--paper:#234538;--on:#092b20;--gold:#745613;
+  --alert:#ffba99;--control:#749885;--focus:#ffcb72;--rail:#719782;--shadow:none
+}
+body,h1,h2,h3,p,figure,fieldset,blockquote{margin:0}
+body{overflow-wrap:anywhere}
+h1,h2,h3,legend{line-height:1.18;letter-spacing:-.02em}
+h1,.headline,.quote{font:normal clamp(2.1rem,3.25vw,3.15rem)/1.06 var(--display);letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:1.17rem;font-weight:630}
+h3{font-size:1.04rem}
+.quote{font-size:clamp(1.42rem,2vw,1.8rem);line-height:1.23;letter-spacing:-.025em}
+p+*,.stack>*+*{margin-top:14px}
+p+small{display:block;margin-top:6px}
+small,.sub{font-size:.88rem;color:var(--soft)}
+.kicker{font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--accent)}
+svg{display:block;flex:none}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button,summary,label.choice,select,input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+button{min-height:46px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;font-weight:610;font-size:.965rem;background:none;padding:8px 12px;border-radius:14px;border:1px solid transparent;transition:background .18s,color .18s,transform .1s var(--ease),border-color .18s}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+button:is(.light,.icon,.navbtn):hover,button[aria-current=page],.option:hover,.pick:hover{background:var(--paper);color:var(--accent)}
+button.solid{background:var(--primary);color:var(--on);min-height:52px;padding:12px 18px}
+.solid:hover{box-shadow:inset 0 0 0 90px #fff2}
+.light,.icon,.navbtn{color:var(--accent)}
+.icon{padding:8px}
+.link{padding:7px 1px;color:var(--accent);text-align:left}
+.link:hover{text-decoration:underline;text-underline-offset:.25em}
+.outline,.pick,.option{border-color:var(--control);background:var(--card)}
+.danger{color:var(--alert)}
+.wide{width:100%}
+.row,.apart,.brand,.nav,.controls,.top{display:flex;align-items:center;gap:10px}
+.apart,.top{justify-content:space-between}
+.wrap,.controls{flex-wrap:wrap}
+.top,main,.foot,.notice{width:min(100% - 48px,1060px);margin-inline:auto}
+.top{min-height:86px;border-bottom:1px solid var(--line)}
+.brand{font:normal 2rem/1 var(--display);letter-spacing:-.06em;gap:5px;padding:0 4px 0 0}
+.brand svg{color:var(--accent)}
+.tag{border:1px solid var(--line);border-radius:30px;color:var(--soft);font-weight:550;font-size:.78rem;padding:3px 10px}
+.nav{gap:4px}
+.navbtn{font-size:.94rem;padding:10px 15px;color:var(--soft)}
+.navbtn[aria-current]{color:var(--primary);font-weight:700}
+main{padding:36px 0 14px}
+main.single,.notice{max-width:670px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+.col{display:grid;gap:22px;min-width:0}
+.card,.highlight,.paper{padding:26px;background:var(--card);border-radius:23px;border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.highlight{background:var(--paper);border-color:transparent;box-shadow:none}
+.hero{padding:0;overflow:hidden}
+.inside{padding:26px 30px 30px}
+.hero .inside{padding-top:22px}
+.landscape{width:100%;height:auto}
+[data-dark] .landscape{filter:brightness(.78) saturate(.85)}
+.date{font-size:.87rem;font-weight:570;color:var(--soft)}
+.title{margin:18px 0 24px}
+.title h1{margin:8px 0 12px}
+.title p{margin:0;color:var(--soft)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pick{min-height:55px;justify-content:flex-start;padding:12px 16px;gap:14px;font-size:1rem;font-weight:570}
+.pick svg,.source svg{color:var(--accent)}
+.pick[aria-pressed=true],.option[aria-pressed=true]{background:var(--paper);border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.focus .quote{margin:15px 0 21px}
+.focus .solid{justify-content:space-between}
+.divider{height:1px;background:var(--line);margin:19px 0;border:0}
+.intro{margin-bottom:22px}
+.intro h1{margin-top:8px}
+.footerline{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.foot{color:var(--soft);padding:18px 0 35px;font-size:.85rem;line-height:1.5}
+.foot p{max-width:70ch}
+.event{position:relative;padding:0 0 22px 24px}
+.event:last-child{padding-bottom:0}
+.event:before{content:"";position:absolute;left:1px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.event.file:before{background:#b58533;border-radius:2px}
+.event:not(:last-child):after{content:"";position:absolute;left:5px;top:22px;bottom:0;width:1px;background:var(--rail)}
+.event p{margin:5px 0 0}
+.event .link{min-height:44px}
+.event .date{font-size:.83rem;letter-spacing:.01em}
+.paper{border-radius:6px 22px 6px 6px;box-shadow:0 6px 0 -2px var(--line);position:relative}
+.paper:after{content:"";position:absolute;top:-1px;right:-1px;width:26px;height:26px;background:linear-gradient(45deg,var(--line) 49%,var(--bg) 51%);border-radius:0 0 0 5px}
+mark{color:var(--ink);background:linear-gradient(transparent 52%,var(--gold) 52%)}
+.back{margin:0 0 10px -4px}
+label.field,legend{display:block;font-weight:630;font-size:1rem;margin-bottom:8px}
+fieldset{padding:0;border:0;min-width:0}
+input:not([type=checkbox]),textarea,select{display:block;min-height:50px;background:var(--card);width:100%;border:1px solid var(--control);border-radius:13px;padding:12px 14px}
+textarea{min-height:105px;resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--soft)}
+.choice{display:flex;align-items:flex-start;gap:14px;border-top:1px solid var(--line);padding:16px 0;min-height:50px}
+.choice input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+.choice small{display:block;margin-bottom:4px}
+.choice:has(input:checked){color:var(--accent)}
+.selection{padding-top:18px;border-top:1px solid var(--line)}
+.actionrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin-bottom:18px;border:1px solid var(--control);border-radius:15px;background:var(--paper);font-size:.94rem}
+.error{color:var(--alert);font-size:.94rem}
+.error:empty{display:none}
+dialog{width:min(100% - 32px,440px);border-radius:24px;background:var(--card);color:var(--ink);padding:26px;border:1px solid var(--line)}
+dialog::backdrop{background:#001d19a8}
+details summary{min-height:46px;padding:10px 0;color:var(--accent);font-weight:600}
+.preview{max-width:630px;margin:auto;padding:6vh 24px}
+.enter{animation:settle .32s var(--ease)}
+@keyframes settle{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:890px){
+  .navbtn{padding:8px}.top .tag{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .inside,.card:not(.hero),.highlight,.paper{padding:20px}
+  .pick{padding:9px;gap:7px}
+}
+@media(max-width:750px){
+  .top,main,.foot{width:min(100% - 32px,510px)}
+  .top{min-height:68px;border:0}
+  .brand{font-size:1.8rem}
+  .top .tag{display:inline-block}
+  .grid{grid-template-columns:1fr;gap:16px}
+  main{padding-top:6px}
+  .nav{position:fixed;bottom:0;left:0;width:100%;justify-content:center;gap:4px;padding:8px 12px calc(env(safe-area-inset-bottom) + 9px);background:var(--card);border-top:1px solid var(--line);z-index:3}
+  .navbtn{flex-direction:column;flex:1;max-width:116px;gap:4px;font-size:.79rem;padding:7px 3px}
+  .navbtn svg{width:22px;height:22px}
+  .foot{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+  html{scroll-padding:14px 0 110px}
+  .col{gap:16px}
+  .title{margin:9px 0 18px}
+  .card,.highlight{border-radius:20px}
+  .hero .inside{padding-top:18px}
+  .choices{margin-top:16px}
+  .pick{min-height:50px;padding-left:13px;gap:11px}
+  .focus .quote{margin:8px 0 15px}
+  .top .row{gap:6px}
+  .top .light{font-size:.9rem;padding:6px}
+  .intro h1{font-size:2.1rem}
+  .preview{padding-top:30px}
+  input,textarea,select,button,summary{scroll-margin-bottom:100px}
+}
+@media(max-width:365px){
+  .top,main,.foot{width:calc(100% - 24px)}
+  .inside,.card:not(.hero),.highlight,.paper{padding:16px}
+  .top .tag{font-size:.72rem;padding:2px 6px}
+  .top .brand{font-size:1.55rem}
+  .pick{padding:8px;gap:6px}
+  .top,.top .row{gap:2px}
+  .privacy-label{display:none}
+  h1{font-size:1.95rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;transform:none!important;scroll-behavior:auto!important}
+}
+.hero .title{margin-bottom:0}
+.focus .quote{margin-bottom:0}
+.focus .solid{margin-top:18px}
+.focus .sub,.intro p,.card>h2+p,.highlight>h2+p,.highlight>small+p,.paper>small,#origin,.selection small,.choices+small{display:block;margin-top:8px}
+.event p+button{margin-top:0}
+.selection small{margin:0 0 12px}
+#origin{margin-top:0}
+.event:has(+.footerline){padding-bottom:0}
+.event:has(+.footerline):after{display:none}
+.preview .quote{text-wrap:pretty}
+.preview .highlight p{margin-top:8px}
+textarea+small,fieldset+small{display:block;margin-top:8px}
+.stack>small{display:block}
+.card>p+hr{margin:18px 0}
+.card>p+.choice,.highlight>p+.choice{margin-top:14px}
+@media(max-width:750px){.inside{padding-bottom:22px}.title{margin-top:7px}.focus .solid{margin-top:16px}.navbtn{font-size:.815rem}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="sprig" viewBox="0 0 32 32">
+ <path fill="currentColor" d="M14 27C1 25 0 17 1 11Q17 13 14 27M16 22C15 8 19 4 31 2Q32 19 16 22"/>
+ <path d="M16 31Q13 20 26 8M15 28Q11 21 6 17" stroke="var(--ink)" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+<div id="app"></div>
+<dialog aria-labelledby="modalTitle" id="modal"></dialog>
+<noscript>Sage needs JavaScript for this offline demo. All examples are fictional.</noscript>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const paths = {
+ today:"M3 10l9-7 9 7v10h-6v-7H9v7H3z",
+ timeline:"M4 5h2v2H4zM4 16h2v2H4zM5 7v9M10 6h10M10 17h8",
+ brief:"M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5",
+ moon:"M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z",
+ sun:"M12 7a5 5 0 1 0 .01 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
+ edit:"M5 15l11-11 4 4-11 11-5 1zM13 7l4 4",
+
+ right:"M4 12h16m-7-7 7 7-7 7", back:"M20 12H4m7-7-7 7 7 7",
+ Easier:"M4 17 18 5M7 5h11v11", Similar:"M4 9h16M4 15h16", Harder:"M4 6 18 18M7 18h11V7",
+ Unsure:"M8 7a4 4 0 1 1 6 4c-2 1-2 2-2 3m0 4v.2",
+ lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3",
+ file:"M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6",
+ check:"M4 12l5 5L20 6", plus:"M5 12h14M12 5v14"
+};
+const icon = (kind,size=20) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[kind]}"/></svg>`;
+const brand = '<div class="brand"><svg width="25" height="25" aria-hidden="true"><use href="#sprig"/></svg>Sage</div>';
+const art = `<div class="visual"><svg class="landscape" aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="190" fill="#f0efe1"/><circle cx="259" cy="61" r="35" fill="#efc263"/>
+<path fill="#ceddca" d="M0 57Q64 33 143 80T287 79Q365 39 400 57V190H0Z"/>
+<path fill="#9abbab" d="M0 92Q83 76 158 103C223 129 345 46 400 86V190H0Z"/>
+<path fill="#649981" d="M0 110C70 75 142 100 201 134Q255 165 304 116T400 82V190H0Z"/>
+<g fill="#266b57"><ellipse cx="342" cy="74" rx="15" ry="42"/><ellipse cx="370" cy="61" rx="17" ry="55"/><ellipse cx="392" cy="77" rx="14" ry="32"/></g>
+<g stroke="#154d3f" fill="none" stroke-width="2"><path d="M342 134V59m28 72V34m21 83V70M370 78l-9-15m9 0 8-12m-36 34-7-9"/></g>
+<path fill="#397961" d="M400 101Q379 89 299 110Q226 132 187 190H400Z"/>
+<path fill="#164e40" d="M400 132Q320 98 261 171L244 190H400Z"/>
+<path fill="#99ad98" d="M104 190v-16h24v-18h24v-16h23v-15h23v-13h21V99h80l49 91Z"/>
+<path fill="#fcf1d2" d="M104 174l18-8h154l-14 8Zm24-18 16-7h140l-12 7Zm24-16 15-7h124l-10 7Zm23-15 12-6h112l-11 6Zm23-13 10-5h96l-11 5Zm21-13 9-4h82l-11 4Z"/>
+<path fill="#e8d8ae" d="M262 174l14-8-4-10 12-7-3-9 10-7-3-8 11-6-6-7 11-5-5-8 11-4 47 95H262Z"/>
+<path fill="none" stroke="#204c41" stroke-width="3.3" d="M128 161V113l97-58h92M180 133V82m45 15V55" stroke-linejoin="round"/>
+<path fill="#185445" d="M0 0q50 5 60 65C40 20 106 4 101 70Q142 45 134 95Q168 98 152 129L72 190H0Z"/>
+<path fill="#33755a" d="M5 190Q65 108 111 120Q157 119 160 150L100 190Z"/>
+<path fill="#0a4438" d="M0 123Q74 110 137 190H0Zm274 67q12-52 56-44 22-26 70-27v71Z"/>
+<g stroke="#9fc1a1" stroke-width="2" fill="none"><path d="M20 190Q40 124 108 73M42 146Q41 94 35 77M62 121Q98 104 122 107M398 133Q343 153 319 190"/></g>
+<g fill="#83ad90"><path d="M64 119Q75 85 52 69Q43 90 64 119M82 96Q122 52 124 69Q123 80 82 96M100 108Q139 78 137 98Q134 108 100 108M43 145Q78 115 88 137Q75 146 43 145M39 104Q19 83 20 63Q38 74 39 104M32 158Q21 122 3 118Q0 140 32 158M343 163Q362 131 337 128Q329 139 343 163M361 153Q384 133 398 146Q395 154 361 153M328 179Q365 160 366 178Q359 190 328 179"/></g>
+<path d="M166 36q6 0 9 6 3-7 10-7m4-10q4 0 7 4 3-6 9-6" fill="none" stroke="#397961" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>`;
+const button=(action,title,cls="link",id="",attrs="")=>
+  `<button type="button" data-action="${action}" data-id="${id}" class="${cls}" ${attrs}>${title}</button>`;
+const wide=(action,label,id="")=>button(action,label,"solid wide",id);
+const subtitle=(cap,title,body="")=>`<div class="intro"><span class="kicker">${cap}</span>
+  <h1>${title}</h1>${body?`<p class="sub">${body}</p>`:""}</div>`;
+const row=(a,b)=>`<div class="apart wrap">${a}${b}</div>`;
+const card=(content,cls="card")=>`<section class="${cls}">${content}</section>`;
+const split=(a,b)=>`<div class="grid"><div class="col">${a}</div><div class="col">${b}</div></div>`;
+const back=(label="Back")=>button("back",icon("back",17)+label,"link back");
+const warn='<p class="error" role="alert" id="error"></p>';
+const feelings=["Easier","Similar","Harder","Unsure"];
+const samples=["I used the rail and went down without stopping.","I paused again at the landing.","I stopped twice on the way down.","I took the lift instead."];
+const fixtureDay="2025-06-12";
+const dateLabel=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const sampleFile="For our next conversation\nHow did the station stairs feel on the way down?\nBring a question you would like to discuss.";
+const makeRecord=(id,day,body,source,extra={})=>({
+ id,day,body,source,feel:"",file:false,allowed:false,selected:false,versions:[],...extra
+});
+function seed(){
+ return {
+   question:"What should I notice when I walk downstairs?",
+   plan:"2025-06-13",answer:"",status:"Open",prior:[],next:4,
+   records:[
+     makeRecord(1,"2025-06-09","I paused halfway down the station stairs.","Typed note",{allowed:true}),
+     makeRecord(2,"2025-06-10","I took the lift because I was carrying groceries.","Typed note",{feel:"Unsure",allowed:true}),
+     makeRecord(3,"2025-06-06",sampleFile.split("\n")[1],"Sample letter",{file:true,original:sampleFile})
+   ]
+ };
+}
+let state=seed(),page="today",stack=[],currentId=0,active=null,undo=null,notice="",filter="all",pending=0;
+let dark=matchMedia("(prefers-color-scheme: dark)").matches;
+const byId=id=>state.records.find(v=>v.id===Number(id));
+const sorted=()=>[...state.records].sort((a,b)=>b.day.localeCompare(a.day)||b.id-a.id);
+const allowed=()=>sorted().filter(v=>v.allowed);
+const selected=()=>allowed().filter(v=>v.selected);
+const label=v=>v.file?(v.original?"Letter excerpt":"Typed description"):(v.feel||"Observation");
+const body=v=>`${v.feel?`<strong>${v.feel} · </strong>`:""}${esc(v.body)}`;
+function origin(v){
+ const name=v.file?(v.original?"Sample letter · Text read":"Typed description · No file read"):v.source;
+ return esc(name)+(v.versions.length?" · Edited":"");
+}
+const question=()=>esc(state.question);
+const plan=()=>state.plan?dateLabel(state.plan):"Date not set";
+const tabs=[["today","Today"],["timeline","Timeline"],["files","Files"],["brief","My brief"]];
+function header(){
+ const root=stack[0]?.page||page;
+ const nav=tabs.map(([key,text])=>button("nav",icon(key==="files"?"file":key)+text,"navbtn",key,key===root?'aria-current="page"':"")).join("");
+ return `<header class="top">
+   <div class="row">${brand}<span class="tag">Fictional demo</span></div>
+   <nav aria-label="Main" class="nav">${nav}</nav>
+   <div class="row">${button("theme",icon(dark?"sun":"moon"),"icon","",`aria-label="Switch to ${dark?"light":"dark"} theme"`)}
+   ${button("nav",icon("lock",17)+'<span class="privacy-label">Privacy</span>',"light","privacy",'aria-label="Privacy"')}</div>
+ </header>`;
+}
+function event(v,showLink=true){
+ return `<article class="event ${v.file?"file":""}">
+   <div class="date">${dateLabel(v.day)} · ${origin(v)}</div>
+   <p>${body(v)}</p>
+   ${showLink?button("detail",v.allowed?(v.selected?"In brief · Review":"Review note"):"Private · Review","link",v.id,`aria-label="Review ${label(v)} from ${dateLabel(v.day)}"`):""}
+ </article>`;
+}
+const list=(items,empty="No notes yet.")=>items.length?items.map(v=>event(v)).join(""):`<p class="sub">${empty}</p>`;
+function picks(){
+ return `<div class="choices">${feelings.map((f,i)=>button("choose",icon(f)+f,"pick",i)).join("")}</div>`;
+}
+function focusCard(){
+ return card(`<div class="apart wrap"><span class="kicker">Your ${state.status==="Answered"?"answered ":""}question</span>${icon("brief",22)}</div>
+    <p class="quote">${question()}</p>
+    ${wide("brief",(state.status==="Answered"?"Review my visit":"Prepare my brief")+icon("right"))}
+    <p class="sub">${plan()} · Personal plan only</p>`,"highlight focus");
+}
+function today(){
+ const latest=sorted().find(v=>!v.file&&v.day===fixtureDay);
+ const prompt=latest?`<h1>Today’s note</h1><p>${body(latest)}</p>
+   ${row(button("detail","Review note","link",latest.id),button("add","Add another "+icon("plus",17)))}`:
+   `<h1>How were the stairs?</h1><p class="sub">How did going down the station stairs feel compared with last time?</p>${picks()}`;
+ const hero=card(art+`<div class="inside"><div class="kicker">${dateLabel(fixtureDay)} · Physio</div>
+   <div class="title">${prompt}</div></div>`,"card hero");
+ const notes=card(`${row("<h2>Recent notes</h2>",button("nav","View all","link","timeline"))}
+    ${list(sorted().filter(v=>!v.file).slice(0,2),"Add your first check-in above.")}
+    <div class="footerline">${button("compare","What changed? "+icon("right",17),"link")}</div>`);
+ return split(hero,focusCard()+notes);
+}
+function timeline(){
+ const items=sorted().filter(v=>filter==="all"||(filter==="files"?v.file:!v.file));
+ return split(subtitle("Your history","Timeline","Dates reflect when something happened in this fictional week.")+
+   card(`<div class="controls">${[["all","All"],["notes","Notes"],["files","Files"]].map(([key,name])=>button("filter",name,"option",key,`aria-pressed="${key===filter}"`)).join("")}</div>
+   <hr class="divider">${list(items,"No entries in this view.")}${wide("add",icon("plus")+"Add a check-in")}`),
+   card(`<span class="kicker">Ask Sage · Local comparison</span><p class="quote">What changed on the stairs?</p>
+   <p class="sub">Only notes you allow are used here. You can check the original wording.</p>${button("compare","Compare notes "+icon("right",17))}`,"highlight")+focusCard());
+}
+function compare(){
+ const items=allowed().filter(v=>!v.file);
+ const latest=items.slice(0,2);
+ const different=latest.length===2&&latest[0].feel&&latest[1].feel&&latest[0].feel!==latest[1].feel;
+ const summary=latest.length===0?"No check-ins are available to Sage. You can allow individual notes in Timeline.":
+   latest.length===1?"One note is available. There isn’t a second observation to compare.":
+   latest[0].day===latest[1].day?"Both observations are from the same day. Keep their different circumstances in view.":
+   different?"The two labels differ. Was it the same situation both times?":"These are your two most recent allowed check-ins. What felt different about the circumstances?";
+ return back()+subtitle("Ask Sage · Local comparison","What changed?")+
+   card(`<p>${summary}</p><small>${latest.length} of ${items.length} allowed notes shown · No files or medical assessment</small>`,"highlight")+
+   card(list(latest,"No permitted notes.")+wide("brief","Choose evidence for my brief"),"card stack");
+}
+function capture(){
+ const v=active;
+ const editing=!!v.id;
+ const data=v.file?"description":"note";
+ return back()+subtitle(editing?"Correction":"Private draft",
+    v.file?"Describe a document":editing?"Correct your note":"What happened?",
+    v.file?"Type a fictional description. No file is opened or read.":"Use fictional details only. Changes clear on reset or reload.")+
+    card(`<form id="entry" class="stack" novalidate>
+    ${v.file?"":`<fieldset><legend>Going down the station stairs</legend><div class="choices">
+      ${feelings.map((f,i)=>button("feel",icon(f)+f,"pick",i,`aria-pressed="${v.feel===f}"`)).join("")}
+    </div><small>Optional. Tap again to clear.</small></fieldset>`}
+    <div><label class="field" for="day">${v.file?"Document date":"Observation date"}</label>
+    <input type="date" id="day" min="2020-01-01" max="${fixtureDay}" value="${v.day}"></div>
+    <div><label class="field" for="body">Your ${data}</label>
+    <textarea autocomplete="off" maxlength="320" id="body" placeholder="${v.file?"What would you like to remember?":"Add one detail in your own words…"}">${esc(v.body)}</textarea>
+    ${v.file?"":button("transcript","Use a sample transcript")}
+    <small id="origin" aria-live="polite">${v.file?"Typed text only":v.source+" · No microphone access"}</small></div>
+    ${editing?'<p class="sub">Your earlier version stays in this entry. Saving a correction removes it from the brief and resets its permission.</p>':""}
+    ${warn}${wide("save",editing?"Save correction":"Save private "+data)}
+    ${button("back","Cancel","light wide")}</form>`);
+}
+function choice(key,id,text,on){
+ return `<label class="choice"><input data-choice="${key}" value="${id}" type="checkbox" ${on?"checked":""}><span>${text}</span></label>`;
+}
+function detail(){
+ const v=byId(currentId);
+ const title=v.file?(v.original?"Visit letter":"Document description"):"Station stairs";
+ const info=v.original?"A built-in fictional text file was read in this browser. Only the marked excerpt can be included.":v.file?"You wrote this description. No original file was read.":"This is a personal observation. Your original wording and corrections stay separate.";
+ const source=v.original?card(`<small>Sample text · Page 1</small><hr class="divider"><p>${esc(v.original.split("\n")[0])}</p>
+   <p class="quote"><mark>${esc(v.body)}</mark></p><p>${esc(v.original.split("\n")[2])}</p>`,"paper"):
+   card(`<p class="quote">${body(v)}</p><small>${origin(v)}</small>
+   ${v.versions.length?`<details><summary>Earlier versions (${v.versions.length})</summary>
+   ${v.versions.map((old,i)=>`<div><small>${i===0?"Original":"Correction "+i} · ${dateLabel(old.day)} · ${esc(old.source)}</small>
+     <p>${body(old)}</p>${button("restore","Restore this version","link",i)}</div>`).join("")}</details>`:""}
+   ${button("edit",icon("edit",16)+"Edit wording") }`);
+ return back()+subtitle(dateLabel(v.day),title,info)+source+
+   card(`<h2>Use and visibility</h2><p class="sub">Nothing leaves this tab.</p>${warn}
+    ${choice("allow",v.id,"Allow Sage to use this "+(v.file?"text in my draft":"note in comparisons and my draft"),v.allowed)}
+    ${v.allowed?choice("select",v.id,"Include in visit preview",v.selected):'<small>Private. Excluded from comparisons and preview.</small>'}
+    ${button("brief","Review my brief "+icon("right",17),"solid wide")}${button("remove","Remove entry","danger wide")}`);
+}
+function files(){
+ const docs=sorted().filter(v=>v.file);
+ const docList=docs.map(v=>card(`<div class="row source">${icon("file")}<h2>${v.original?"Visit letter":"Document description"}</h2></div>
+   <small>${dateLabel(v.day)} · ${v.original?"Sample text read":"Typed only"}</small>
+   <hr class="divider"><p class="quote"><mark>${esc(v.body)}</mark></p>
+   ${button("detail",(v.allowed?"Review permission":"Review private text")+" "+icon("right",17),"link",v.id)}`,"paper")).join("");
+ return split(subtitle("Your sources","Files","Check the wording and choose what belongs in the conversation.")+
+   (docList||card("<p>No documents in this demo yet.</p>")),
+   card(`<h2>Add context</h2>
+    <p class="sub">Try a fictional text file or write a description. This demo cannot access your files.</p>
+    ${wide("sample",icon("file")+"Read sample letter")}
+    ${button("describe","Type a description","outline wide")}
+    ${button("broken","Try an unreadable sample","link wide")}`,"highlight stack")+focusCard());
+}
+function importing(){
+ return back()+subtitle("Local file example","Reading sample…")+
+   card('<p role="status">Opening the built-in text. Nothing leaves this tab.</p>'+button("back","Cancel","light wide"));
+}
+function unreadable(){
+ return back()+subtitle("Sample file","Text unavailable")+
+   card(`<p>The sample couldn’t be read. No entry was created. Retry with the readable sample or describe it yourself.</p>
+    ${wide("sample","Retry with readable text")}${button("describe","Type a description","light wide")}`,"card stack");
+}
+function brief(){
+ const items=allowed();
+ const number=selected().length;
+ const left=subtitle("Physio · Personal plan","My visit brief","Use this on your screen. No booking or message is sent.")+
+  card(`${row('<span class="kicker">My question · '+state.status+'</span>',button("question","Edit "+icon("edit",16)))}
+  <p class="quote">${question()}</p><hr class="divider">
+  <p class="sub">${plan()} · Personal reminder only</p>
+  ${state.answer?`<h3>My recollection</h3><p>${esc(state.answer)}</p><small>Private · Excluded from the visit preview</small>`:""}
+  ${button("follow",state.status==="Answered"?"Review follow-up":"After the visit "+icon("right",17))}
+  ${state.prior.length?`<details><summary>Earlier drafts and follow-ups</summary>${state.prior.map(s=>`<p>${esc(s.question)}</p><small>${s.status} · ${esc(s.answer)||"No follow-up note"}</small>`).join("")}</details>`:""}`,"highlight");
+ const choices=items.map(v=>choice("select",v.id,`<small>${dateLabel(v.day)} · ${origin(v)}</small>${body(v)}`,v.selected)).join("");
+ return split(left,card(`<h2>Choose what to show</h2>
+   <p class="sub">Your question always appears. Add up to two notes and one excerpt or description.</p>
+   ${choices||'<p>No sources allowed yet. You can still preview just your question.</p>'}
+   <div class="selection">${warn}<small role="status" id="count">${number} selected · ${state.records.length-items.length} private</small>
+   ${wide("preview","Preview visit view "+icon("right"))}</div>
+   ${button("nav","Manage source permissions","light wide","privacy")}`));
+}
+function questionForm(){
+ return back()+subtitle("Personal plan","What do you want to ask?")+
+   card(`<div><label class="field" for="question">My question</label>
+    <textarea maxlength="180" autocomplete="off" id="question">${question()}</textarea></div>
+    <div><label class="field" for="plan">Planned visit date (optional)</label>
+    <input type="date" id="plan" min="${fixtureDay}" max="2027-12-31" value="${state.plan}"></div>
+    <p class="sub">This date is a reminder only. Editing the question reopens it and clears preview selections. Previous wording stays in your private history.</p>
+    ${warn}${wide("saveQuestion","Save plan")}${button("back","Cancel","light wide")}`,"card stack");
+}
+function preview(){
+ return `<main class="preview stack enter">
+   ${row(brand,'<span class="tag">Fictional preview</span>')}
+   ${subtitle("My question",question())}
+   ${selected().map(v=>card(`<small>${dateLabel(v.day)} · ${origin(v)}</small><p class="quote">${body(v)}</p>`,"highlight")).join("")}
+   <p class="sub">For discussion only. Nothing has been sent.</p>
+   ${wide("back","Close preview")}</main>`;
+}
+function follow(){
+ return back()+subtitle("Follow-up","Did you get an answer?")+
+   card(`<p class="quote">${question()}</p>
+    <div><label for="answer" class="field">My recollection (optional)</label>
+    <textarea id="answer" maxlength="280" autocomplete="off" placeholder="Use a fictional example…">${esc(state.answer)}</textarea></div>
+    <small>This private note stays out of the visit view. It is your own account of the conversation.</small>
+    ${wide("answered","Mark answered")}${button("carry","Keep open for next time","outline wide")}`,"card stack");
+}
+function privacy(){
+ return split(subtitle("Local demo","Privacy","Only fictional examples belong here.")+
+   card(`<h2>In this tab only</h2><p>There is no account, medical monitoring, recording, remote AI or connection to a clinic. Reload or reset to discard changes.</p>
+   <p class="sub">Visit view hides private details. Anyone with control of the screen can exit that view. Keep your device in hand.</p>
+   ${button("reset","Reset demo","danger wide")}`),
+   card(`<h2>Sources Sage can use</h2><p class="sub">Checked entries can appear in local comparisons or the draft. Choose separately what to show at the visit. Turning access off removes that selection.</p>
+    ${sorted().map(v=>choice("allow",v.id,`<small>${dateLabel(v.day)} · ${origin(v)}</small>${body(v)}`,v.allowed)).join("")||"<p>No entries.</p>"}
+    ${button("revoke","Make all entries private","outline wide")}${button("brief","Review my brief","light wide")}`));
+}
+const screens={today,timeline,files,brief,compare,capture,detail,question:questionForm,follow,privacy,importing,unreadable};
+function render(move=true,selector=""){
+ document.documentElement.toggleAttribute("data-dark",dark);
+ const el=$("app");
+ if(page==="preview"){
+   el.innerHTML=preview();
+ }else{
+   const toast=notice?`<div class="toast" role="status">${esc(notice)}${undo?button("undo","Undo"):""}</div>`:"";
+   el.innerHTML=header()+`<main class="${["today","timeline","brief","files","privacy"].includes(page)?"":"single stack"} ${move?"enter":""}">${toast}${screens[page]()}</main>
+   <footer class="foot">Fictional examples only. Changes clear on reload. No clinical advice or monitoring. ${button("reset","Reset demo")}</footer>`;
+ }
+ if(move)window.scrollTo(0,0);
+ const target=(selector&&el.querySelector(selector))||(move&&el.querySelector("h1"));
+ if(target){
+   if(target.tagName==="H1")target.tabIndex=-1;
+   target.focus({preventScroll:true});
+ }
+}
+function go(target,id=0,mode="push",message="",selector=""){
+ pending++;undo=null;notice=message;
+ if(mode==="root")stack=[];
+ else if(mode==="push")stack.push({page,id:currentId});
+ currentId=Number(id);
+ page=target;render(true,selector);
+}
+function previous(message=""){
+ const oldPage=page;
+ const last=stack.pop()||{page:"today",id:0};
+ go(last.page,last.id,"replace",message,oldPage==="preview"?'[data-action="preview"]':"");
+ if(oldPage==="preview")document.querySelector('[data-action="preview"]').scrollIntoView({block:"nearest"});
+}
+function ask(title,message,action,label){
+ const dialog=$("modal");
+ dialog.innerHTML=`<div class="stack"><h2 id="modalTitle">${title}</h2><p>${message}</p>
+   ${button("dismiss","Cancel","outline wide","","autofocus")}${button(action,label,"danger wide")}</div>`;
+ dialog.showModal();
+}
+function invalid(message,id){
+ $("error").textContent=message;
+ $(id).focus();
+}
+function save(){
+ const text=$("body").value.trim(), day=$("day").value;
+ if(!day||!$("day").validity.valid)return invalid("Choose a date between 1 Jan 2020 and 12 Jun 2025.","day");
+ if(!text)return invalid("Add a fictional detail before saving.","body");
+ const editing=!!active.id;
+ let record;
+ if(editing){
+   record=byId(active.id);
+   revise(record,{day,body:text,feel:active.feel,source:active.source});
+ }else{
+   record=makeRecord(state.next++,day,text,active.source,{file:active.file,feel:active.feel});
+   state.records.push(record);
+ }
+ active=null;
+ if(editing)previous("Correction saved privately. Earlier versions are available below.");
+ else go("detail",record.id,"replace","Saved privately in this tab.");
+}
+function revise(v,next){
+ v.versions.push({day:v.day,body:v.body,feel:v.feel,source:v.source});
+ Object.assign(v,next,{allowed:false,selected:false});
+}
+function archive(){
+ state.prior.unshift({question:state.question,status:state.status,answer:state.answer});
+}
+async function readFixture(fail){
+ const replace=page==="unreadable";
+ go("importing",0,replace?"replace":"push");
+ const ticket=pending;
+ try{
+   const file=new Blob([fail?"":sampleFile],{type:"text/plain"});
+   const [text]=await Promise.all([file.text(),new Promise(resolve=>setTimeout(resolve,620))]);
+   if(ticket!==pending)return;
+   if(!text.trim())throw Error();
+   const existing=state.records.find(v=>v.original===text);
+   if(existing)return go("detail",existing.id,"replace","Already saved. No duplicate added.");
+   const v=makeRecord(state.next++,"2025-06-06",text.split("\n")[1],"Sample letter",{file:true,original:text});
+   state.records.push(v);
+   go("detail",v.id,"replace","Sample text read locally. Review the highlighted line.");
+ }catch{
+   if(ticket===pending)go("unreadable",0,"replace");
+ }
+}
+document.addEventListener("submit",e=>e.preventDefault());
+document.addEventListener("input",e=>{
+ if(e.target.id==="body"&&active?.source.startsWith("Sample transcript")){
+   active.source="Sample transcript, edited";
+   $("origin").textContent=active.source+" · No microphone access";
+ }
+});
+document.addEventListener("change",e=>{
+ const box=e.target;
+ if(!box.dataset.choice)return;
+ const v=byId(box.value);
+ if(!v)return;
+ notice="";
+ if(box.dataset.choice==="allow"){
+   v.allowed=box.checked;
+   if(!v.allowed)v.selected=false;
+   render(false,`[data-choice="allow"][value="${v.id}"]`);
+ }else{
+   const other=selected().filter(x=>x.file===v.file&&x.id!==v.id);
+   if(box.checked&&(!v.allowed||other.length>=(v.file?1:2))){
+     box.checked=false;
+     const message=v.file?"Choose only one document. Remove the current one in My brief first.":"Choose up to two check-ins. Remove one in My brief first.";
+     if($("error")){$("error").textContent=message;$("error").scrollIntoView({block:"nearest"});}
+     else{notice=message;render(false,`[data-choice="select"][value="${v.id}"]`);}
+     return;
+   }
+   v.selected=box.checked;
+   if($("count")){
+     $("count").textContent=selected().length+" selected · "+(state.records.length-allowed().length)+" private";
+     $("error").textContent="";
+   }else render(false,`[data-choice="select"][value="${v.id}"]`);
+ }
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("modal").open&&page==="preview")previous();
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");
+ if(!b||!b.isConnected)return;
+ const {action,id}=b.dataset;
+ const v=byId(currentId);
+ if($("modal").open)$("modal").close();
+ switch(action){
+ case "nav": go(id,0,"root");break;
+ case "brief": go("brief",0,"root");break;
+ case "back": previous();break;
+ case "theme":
+   dark=!dark;document.documentElement.toggleAttribute("data-dark",dark);
+   b.innerHTML=icon(dark?"sun":"moon");
+   b.setAttribute("aria-label","Switch to "+(dark?"light":"dark")+" theme");break;
+ case "filter": filter=id;render(false,`[data-action="filter"][data-id="${id}"]`);break;
+ case "add":case "choose":case "describe":
+   active=makeRecord(0,fixtureDay,"",action==="describe"?"Typed description":"Typed note",
+     {file:action==="describe",feel:action==="choose"?feelings[Number(id)]:""});
+   go("capture");break;
+ case "feel":
+   active.feel=active.feel===feelings[Number(id)]?"":feelings[Number(id)];
+   document.querySelectorAll('[data-action="feel"]').forEach(el=>el.setAttribute("aria-pressed",String(feelings[Number(el.dataset.id)]===active.feel)));
+   break;
+ case "transcript":
+   if($("body").value.trim())ask("Replace this draft?","This replaces the current text with a fictional sentence. The saved note is unchanged.","example","Replace draft");
+   else applyTranscript();
+   break;
+ case "example":applyTranscript();break;
+ case "save": save();break;
+ case "detail":go("detail",id);break;
+ case "edit":active={...v};go("capture",currentId);break;
+ case "restore":revise(v,{...v.versions[Number(id)]});notice="Earlier version restored privately.";render();break;
+ case "remove":ask("Remove this entry?","All its versions will leave this demo and its visit brief. You can undo before leaving the next screen.","delete","Remove");break;
+ case "delete":{
+   state.records=state.records.filter(r=>r!==v);
+   go(v.file?"files":"timeline",0,"root","Entry removed from this demo.");
+   undo={...v,allowed:false,selected:false};render();break;
+ }
+ case "undo":
+   if(undo){state.records.push(undo);go("detail",undo.id,"push","Restored privately. Choose access again.");}break;
+ case "compare":go("compare");break;
+ case "sample":case "broken":readFixture(action==="broken");break;
+ case "question":case "follow":case "preview":go(action);break;
+ case "saveQuestion":{
+   const q=$("question").value.trim();
+   if(!q)return invalid("Add your question before saving.","question");
+   if(!$("plan").validity.valid)return invalid("Choose a valid date from 12 Jun 2025 through 2027 or clear the date.","plan");
+   if(q!==state.question){
+     archive();state.status="Open";state.answer="";state.question=q;
+     for(const r of state.records)r.selected=false;
+   }
+   state.plan=$("plan").value;previous("Personal plan saved. Nobody was contacted.");break;
+ }
+ case "answered":case "carry":
+   archive();state.status=action==="answered"?"Answered":"Open";state.answer=$("answer").value.trim();
+   if(action==="carry")state.plan="";
+   for(const r of state.records)r.selected=false;
+   previous(action==="answered"?"Question answered. Preview selections cleared.":"Question kept open. Choose a new date when ready.");break;
+ case "revoke":
+   for(const r of state.records)r.allowed=r.selected=false;
+   notice="All entries are private. Preview selections cleared.";render();break;
+ case "reset":ask("Start over?","This clears your changes and brings back the original fictional examples.","restart","Reset demo");break;
+ case "restart":state=seed();active=null;filter="all";go("today",0,"root","Demo reset.");break;
+ }
+});
+function applyTranscript(){
+ active.source="Sample transcript";
+ $("body").value=samples[Math.max(0,feelings.indexOf(active.feel))];
+ $("origin").textContent="Sample transcript · No microphone access";
+ $("body").focus();
+}
+render(false);
+})();
+</script>
+</body></html>
