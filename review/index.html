@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sage · Three ways to prepare for a visit</title>
+<style>*{box-sizing:border-box}
+:root{
+ --ground:#fbf9f2;--ink:#0b1f17;--pine:#053b2c;--muted:#4a6258;--line:#c5d4ca;
+ --accent:#0d7a5f;--mint:#e7f3ec;--honey:#f5e5a8;--rust:#874225;
+ --ease:cubic-bezier(.22,.8,.2,1);
+ font:16px/1.46 'Figtree',system-ui,sans-serif;color:var(--ink);background:#e5ece6;
+}
+body,h1,h2,h3,p,blockquote,figure{margin:0}
+body{padding:0 max(22px,3vw) 36px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select,label[for]{cursor:pointer}
+button,a,summary{touch-action:manipulation}
+button{background:none;border:none;min-height:46px;padding:0 12px;font-weight:600;transition:background-color .18s,color .18s,transform .1s}
+button:not(:disabled):active{transform:scale(.98)}
+:focus-visible{outline:3px solid #9c471c;outline-offset:3px}
+h2:focus,section:focus{outline:none}
+a,.text{color:#076348;text-underline-offset:.22em;text-decoration:underline;text-decoration-thickness:1px}
+button:disabled{opacity:.65;cursor:wait}
+button,select,textarea,summary{border-radius:14px}
+svg{display:block;flex:none}
+small,.small{font-size:.86rem;color:var(--muted);line-height:1.5}
+.over{font-size:.74rem;font-weight:700;letter-spacing:.125em;text-transform:uppercase;color:#38604f}
+.head,.bar,.row,.byline,.between,.tools,.tabs{display:flex;align-items:center;gap:10px}
+.head,.bar,.between{justify-content:space-between}
+.head{max-width:1260px;margin:auto;padding:23px 0;border-bottom:1px solid #b4c6ba;flex-wrap:wrap}
+.tools{flex-wrap:wrap;gap:18px;font-size:.92rem}
+.tools a{display:flex;align-items:center;min-height:44px}
+.brand{display:inline-flex;align-items:center;gap:5px;font:normal 1.7rem/1 Georgia,serif;color:var(--pine);letter-spacing:-.05em}
+.head .brand{font-size:2rem}
+.head .brand:after{content:"";height:24px;border-right:1px solid #a8bcaf;margin:0 6px 0 13px}
+.head h1{font-size:1rem;font-weight:550;color:#365646}
+.reset{padding:0 17px;border:1px solid #94ae9e;border-radius:30px;color:#234b3d}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);max-width:1260px;margin:auto}
+.lane{min-width:0}
+.label{margin:25px 0 14px;display:flex;align-items:baseline;gap:12px;font-size:1.08rem;font-weight:650;letter-spacing:-.025em;color:#25483b}
+.label span{font:italic 1.25rem Georgia,serif;color:#426754}
+.panel,.solo{overflow-wrap:anywhere;background:var(--ground);border-radius:28px;box-shadow:0 10px 28px #153b2b0c,0 2px 5px #133c2708;outline:1px solid #2a573216}
+.panel{min-height:686px;overflow:hidden}
+.pad{padding:24px clamp(19px,1.9vw,30px) 25px}
+.bar{color:var(--muted);font-size:.84rem;padding:20px clamp(19px,1.9vw,30px) 15px}
+.bar .row{gap:5px}
+.bar .back{display:flex;align-items:center;gap:6px;margin:-9px 0 -9px -9px;color:#075e47}
+h2{font:normal clamp(33px,2.7vw,40px)/1.07 Georgia,'Times New Roman',serif;color:var(--pine);letter-spacing:-.045em;margin:10px 0 14px;text-wrap:balance}
+h3{font-size:1.08rem;font-weight:650;line-height:1.28;letter-spacing:-.018em;margin:4px 0 9px}
+.desc{color:var(--muted);margin:8px 0 18px}
+.landscape{width:100%;height:auto;max-height:212px;background:#f0efe1}
+.visual+.pad{padding-top:21px}
+.primary,.secondary,.pick,.linebutton{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.3;padding:12px 14px;min-height:50px}
+.primary{background:var(--pine);color:#fff}
+.secondary,.pick{background:#fffdf8;border:1px solid #8ca699;color:#114936}
+.pick{justify-content:flex-start;gap:10px;min-height:54px}
+.pick svg{color:#14674e}
+.pick[aria-pressed=true],.pick:hover,.secondary:hover,.reset:hover{background:#d8ece0;color:#053b2c;border-color:#197157}
+.primary:hover{background:#08654f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px}
+.linebutton{color:#09593f;justify-content:space-between;padding:14px 0;text-align:left;border-radius:0;border-top:1px solid var(--line);margin-top:18px}
+.linebutton:hover,.text:hover{color:var(--rust)}
+.soft,.response{background:#dfeee5;padding:18px;border-radius:18px;color:#103d30;margin:16px 0}
+.response{background:#064e3b;color:var(--ground);padding:20px}
+.response .over,.response small{color:#d4ebe0}
+.response button{display:flex;gap:12px;align-items:center;text-align:left;justify-content:space-between;padding:0;color:#fff;width:100%;font-size:1.08rem;margin-top:6px}
+.response p{margin:10px 0}
+.stack>*+*{margin-top:12px}
+.timeline{position:relative;margin:20px 0 8px;padding-left:29px}
+.event{position:relative;padding:0 0 21px}
+.event:last-child{padding-bottom:0}
+.event:before{content:"";position:absolute;left:-28px;top:5px;border-radius:50%;width:10px;height:10px;background:#167254;outline:4px solid var(--ground)}
+.event.doc:before{background:#a86921;border-radius:2px}
+.event:not(:last-child):after{content:"";position:absolute;left:-24px;top:22px;bottom:3px;width:1px;background:#abc1b4}
+.event p{margin-top:5px}
+.event small{font-size:.83rem;font-weight:600}
+.paper{background:#fffefb;border:1px solid #d9dbcf;padding:23px 20px;margin:19px 0;box-shadow:0 6px 0 -2px #f1eddf,0 7px 0 -2px #c4c5b6;position:relative;border-radius:4px 23px 4px 4px}
+.paper:after{content:"";width:24px;height:24px;background:linear-gradient(45deg,#dce5da 0 49%,var(--ground) 51%);position:absolute;top:-1px;right:-1px;border-radius:0 0 0 4px}
+.rule{border:0;border-top:1px solid var(--line);margin:16px 0}
+blockquote{font:normal 1.27rem/1.47 Georgia,serif;margin-top:16px;letter-spacing:-.01em}
+mark{color:var(--ink);background:linear-gradient(transparent 52%,#f5e5a8 52%)}
+label.field{font-weight:600;display:block;margin:16px 0 8px}
+textarea,select{display:block;width:100%;padding:12px;border:1px solid #7b9989;background:white}
+textarea{min-height:86px;resize:vertical}
+.check{display:flex;align-items:flex-start;gap:12px;min-height:48px;cursor:pointer;padding:12px 0;border-top:1px solid var(--line)}
+.check input{appearance:auto;accent-color:#07553d;width:22px;height:22px;flex:none;margin:2px 0}
+.check small{display:block;margin-bottom:4px}
+details{margin:8px 0}
+summary{padding:12px 0;min-height:46px;color:#065a41;font-weight:600}
+details button{width:100%;text-align:left}
+.notice{border-left:3px solid #936328;padding:8px 12px;color:#713e17;background:#fff2da;margin:12px 0}
+.text{font-size:.93rem;padding:5px 2px}
+.footer{max-width:1260px;margin:24px auto 0;color:#426052;font-size:.88rem}
+.solo{max-width:460px;margin:5vh auto;padding:30px}
+.tabs,[hidden]{display:none!important}
+.in{animation:arrive .34s var(--ease)}
+@keyframes arrive{from{transform:translateY(8px);opacity:.66}to{transform:none;opacity:1}}
+@media(max-width:1050px){
+ body{padding:0 14px 22px}
+ .board{grid-template-columns:1fr;max-width:444px}
+ .head,.footer,.tabs{max-width:444px;margin:auto}
+ .head{padding:10px 0;gap:0;border:none}
+ .head .brand{font-size:1.65rem}
+ .head .brand:after,.label,.tools a,.head h1{display:none}
+ .head .tools{gap:5px;font-size:.82rem}
+ .tools small{font-size:.78rem}
+ .reset{padding:0 10px;border:0}
+ .tabs{display:flex!important;justify-content:space-between;gap:0;padding-bottom:10px}
+ .tabs button{padding:0 9px;font-size:.9rem;flex:1;color:#345445}
+ .tabs [aria-pressed=true]{color:white;background:#064e3b}
+ .lane:not(.current){display:none}
+ .panel{min-height:0;border-radius:22px}
+ .footer{margin-top:18px}
+ .pad{padding:20px 22px 23px}
+ .bar{padding-left:22px;padding-right:22px}
+ .solo{margin-top:14px;padding:22px}
+ h2{font-size:2.2rem}
+}
+@media(max-width:360px){.pad,.bar{padding-left:16px;padding-right:16px}.pick{gap:5px;padding:9px;font-size:.91rem}.tabs button{font-size:.82rem;padding:0 4px}.brand{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="sprig" viewBox="0 0 32 32">
+ <path fill="#0d7a5f" d="M14 27C1 25 0 17 1 11Q17 13 14 27M16 22C15 8 19 4 31 2Q32 19 16 22"/>
+ <path d="M16 31Q13 20 26 8M15 28Q11 21 6 17" stroke="#053b2c" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+<div id="study">
+<header class="head">
+<div class="row"><div class="brand"><svg width="30" height="30" aria-hidden="true"><use href="#sprig"/></svg>Sage</div><h1>Three ways to prepare for a visit</h1></div>
+<div class="tools"><small>Fictional data only</small><button data-do="reset" class="reset">Reset demo</button></div>
+</header>
+<nav class="tabs" aria-label="Design directions"><button data-do="tab" data-key="0" aria-pressed="true">Visit brief</button><button data-do="tab" data-key="1" aria-pressed="false">Timeline</button><button data-do="tab" data-key="2" aria-pressed="false">Files</button></nav>
+<main class="board">
+<div class="lane current"><div class="label"><span>01</span>Between visits</div><section id="brief" class="panel" aria-label="Between visits"></section></div>
+<div class="lane"><div class="label"><span>02</span>Timeline + Sage</div><section id="timeline" class="panel" aria-label="Timeline and Sage"></section></div>
+<div class="lane"><div class="label"><span>03</span>Document vault</div><section id="files" class="panel" aria-label="Document vault"></section></div>
+</main>
+<noscript>Enable JavaScript to try this offline study. All examples are fictional.</noscript>
+<footer class="footer">Offline design study · Use fictional details only. Changes stay in this tab until reset or reload. No model, microphone, file access, sharing or clinical monitoring.</footer>
+</div>
+<main id="presentation" class="solo" hidden></main>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const paths = {
+ right:"M4 12h16m-7-7 7 7-7 7", back:"M20 12H4m7-7-7 7 7 7",
+ Easier:"M4 17 18 5M7 5h11v11", Similar:"M4 9h16M4 15h16", Harder:"M4 6 18 18M7 18h11V7",
+ Unsure:"M8 7a4 4 0 1 1 6 4c-2 1-2 2-2 3m0 4v.2",
+ lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3",
+ file:"M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6",
+ check:"M4 12l5 5L20 6", plus:"M5 12h14M12 5v14"
+};
+const icon = (kind,size=20) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[kind]}"/></svg>`;
+const brand = '<div class="brand"><svg width="25" height="25" aria-hidden="true"><use href="#sprig"/></svg>Sage</div>';
+const button = (action,title,style="primary",key="") => `<button class="${style}" data-do="${action}" data-key="${key}">${title}</button>`;
+const bar = (title,back) => `<div class="bar">${back?button(back,icon("back",18)+" Back","back"):brand}<span class="row">${title}</span></div>`;
+const pad = content => '<div class="pad">'+content+'</div>';
+const heading = (eyebrow,title) => `<p class="over">${eyebrow}</p><h2 tabindex="-1">${title}</h2>`;
+const art = `<div class="visual"><svg class="landscape" aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="190" fill="#f0efe1"/><circle cx="259" cy="61" r="35" fill="#efc263"/>
+<path fill="#ceddca" d="M0 57Q64 33 143 80T287 79Q365 39 400 57V190H0Z"/>
+<path fill="#9abbab" d="M0 92Q83 76 158 103C223 129 345 46 400 86V190H0Z"/>
+<path fill="#649981" d="M0 110C70 75 142 100 201 134Q255 165 304 116T400 82V190H0Z"/>
+<g fill="#266b57"><ellipse cx="342" cy="74" rx="15" ry="42"/><ellipse cx="370" cy="61" rx="17" ry="55"/><ellipse cx="392" cy="77" rx="14" ry="32"/></g>
+<g stroke="#154d3f" fill="none" stroke-width="2"><path d="M342 134V59m28 72V34m21 83V70M370 78l-9-15m9 0 8-12m-36 34-7-9"/></g>
+<path fill="#397961" d="M400 101Q379 89 299 110Q226 132 187 190H400Z"/>
+<path fill="#164e40" d="M400 132Q320 98 261 171L244 190H400Z"/>
+<path fill="#99ad98" d="M104 190v-16h24v-18h24v-16h23v-15h23v-13h21V99h80l49 91Z"/>
+<path fill="#fcf1d2" d="M104 174l18-8h154l-14 8Zm24-18 16-7h140l-12 7Zm24-16 15-7h124l-10 7Zm23-15 12-6h112l-11 6Zm23-13 10-5h96l-11 5Zm21-13 9-4h82l-11 4Z"/>
+<path fill="#e8d8ae" d="M262 174l14-8-4-10 12-7-3-9 10-7-3-8 11-6-6-7 11-5-5-8 11-4 47 95H262Z"/>
+<path fill="none" stroke="#204c41" stroke-width="3.3" d="M128 161V113l97-58h92M180 133V82m45 15V55" stroke-linejoin="round"/>
+<path fill="#185445" d="M0 0q50 5 60 65C40 20 106 4 101 70Q142 45 134 95Q168 98 152 129L72 190H0Z"/>
+<path fill="#33755a" d="M5 190Q65 108 111 120Q157 119 160 150L100 190Z"/>
+<path fill="#0a4438" d="M0 123Q74 110 137 190H0Zm274 67q12-52 56-44 22-26 70-27v71Z"/>
+<g stroke="#9fc1a1" stroke-width="2" fill="none"><path d="M20 190Q40 124 108 73M42 146Q41 94 35 77M62 121Q98 104 122 107M398 133Q343 153 319 190"/></g>
+<g fill="#83ad90"><path d="M64 119Q75 85 52 69Q43 90 64 119M82 96Q122 52 124 69Q123 80 82 96M100 108Q139 78 137 98Q134 108 100 108M43 145Q78 115 88 137Q75 146 43 145M39 104Q19 83 20 63Q38 74 39 104M32 158Q21 122 3 118Q0 140 32 158M343 163Q362 131 337 128Q329 139 343 163M361 153Q384 133 398 146Q395 154 361 153M328 179Q365 160 366 178Q359 190 328 179"/></g>
+<path d="M166 36q6 0 9 6 3-7 10-7m4-10q4 0 7 4 3-6 9-6" fill="none" stroke="#397961" stroke-width="1.8" stroke-linecap="round"/>
+</svg></div>`;
+const original = "I paused halfway down the station stairs.";
+const excerpt = "How did the station stairs feel on the way down?";
+const question = "What should I notice when I walk downstairs?";
+const options = ["Easier","Similar","Harder","Unsure"];
+const sample = ["I used the rail and went down without stopping.","I paused again on the landing.","I stopped twice on the way down.","I took the lift instead."];
+const initial = () => ({
+  note:null, draft:"", feeling:0, includeOld:false, includeNew:false,
+  includeFile:false, question, answered:false, source:false, fileVisible:true, stage:"home", ask:false
+});
+let state=initial(), timer, revision=0;
+function paint(id,html,focus=true) {
+  const el=$(id);
+  el.innerHTML=html;
+  if(focus && el.offsetWidth){
+    const target=el.querySelector('h2')||el;
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    if(el.getBoundingClientRect().top<0) el.scrollIntoView({block:"start"});
+    const area=el.querySelector(".pad")||el;
+    area.classList.remove("in");
+    void area.offsetWidth;
+    area.classList.add("in");
+  }
+}
+const check = (id,label,checked) => `<label class="check"><input type="checkbox" id="${id}" ${checked?"checked":""}><span>${label}</span></label>`;
+const observation = () => options[state.note.feeling]+" · "+esc(state.note.body);
+function home(focus=true,notice=""){
+  state.stage="home";
+  const content=state.note ?
+    heading("Your check-in · Thu 12 Jun","Today’s note")+
+    `<p class="desc">${observation()}</p><div class="between">${button("edit","Edit note","text")}${button("remove","Remove note","text")}</div>` :
+    heading("Thu 12 Jun · Physio","How were the stairs?")+
+    `<p class="desc">On Monday, you paused halfway down the station stairs.</p>
+    <div class="grid">${options.map((o,i)=>button("choose",icon(o)+o,"pick",i)).join("")}</div>`;
+  paint("brief",bar(icon("lock",15)+" Private") + art + pad(
+    (notice?`<p role="status" class="small">${notice}</p>`:"")+content+
+    button("review",(state.answered?"Review answered question":"Prepare for my visit")+icon("right"),"primary")+
+    '<p class="small" style="text-align:center;margin-top:12px">Friday, 13 June · Your plan only</p>'
+  ),focus);
+}
+function compose(){
+  state.stage="compose";
+  paint("brief",bar("Thu 12 Jun","home")+pad(heading("Station stairs","What happened?")+
+    '<p class="desc">Add a fictional detail in your own words or try the sample transcript.</p>'+
+    `<div class="grid">${options.map((o,i)=>button("feeling",icon(o)+o,"pick",i).replace("<button",`<button aria-pressed="${state.feeling===i}"`)).join("")}</div>
+    <label class="field" for="note">Your note</label>
+    <textarea id="note" maxlength="180" autocomplete="off" placeholder="A detail worth remembering…">${esc(state.draft)}</textarea>
+    ${button("sample","Use sample transcript","text")}
+    <p id="validation" role="alert" class="small"></p>
+    <div class="stack">${button("save","Save private note")}${button("home","Cancel","secondary")}
+    <p class="small">No recording. Notes stay in memory until reset or reload.</p></div>`));
+}
+function review(notice="",focus=true){
+  state.stage="review";
+  paint("brief",bar("Private draft","home")+pad(heading("Physio · Fri 13 Jun","Your visit brief")+
+    (notice?`<p class="soft" role="status">${notice}</p>`:"")+
+    `<label class="field" for="question">My question</label>
+    <textarea id="question" maxlength="160" autocomplete="off">${esc(state.question)}</textarea>
+    <h3 style="margin-top:20px">Choose what to show</h3>
+    ${check("includeOld","<small>Mon 9 Jun · My note</small>"+original,state.includeOld)}
+    ${state.note?check("includeNew","<small>Thu 12 Jun · My note</small>"+observation(),state.includeNew):""}
+    ${state.source?check("includeFile","<small>6 Jun · Selected excerpt</small>"+excerpt,state.includeFile):""}
+    <p id="qerror" role="alert" class="small"></p><div class="stack">
+    ${button("present","Preview visit view "+icon("right"))}
+    <p class="small">Only the question and checked items appear. Nothing is sent.</p>
+    ${button("outcome",state.answered?"Reopen question":"After the visit","secondary")}</div>`),focus);
+}
+function present(){
+  if(!state.question.trim()){
+    $("qerror").textContent="Add a question before you preview.";
+    $("question").focus();return;
+  }
+  $("study").hidden=true;
+  $("presentation").hidden=false;
+  paint("presentation",`<div class="between">${brand}<small>Fictional preview</small></div>
+  <hr class="rule"><p class="over">My question · 13 Jun</p>
+  <h2>${esc(state.question)}</h2>
+  ${state.includeOld?`<div class="soft"><small>Mon 9 Jun · My note</small><p>${original}</p></div>`:""}
+  ${state.includeNew&&state.note?`<div class="soft"><small>Thu 12 Jun · My note</small><p>${observation()}</p></div>`:""}
+  ${state.includeFile&&state.source?`<div class="paper"><small>6 Jun · Selected excerpt</small><p>${excerpt}</p></div>`:""}
+  <p class="desc">For discussion only. No one has received this.</p>
+  ${button("close","Close preview")}`);
+}
+function leave(){
+  $("presentation").hidden=true;
+  $("presentation").replaceChildren();
+  $("study").hidden=false;
+  review();
+  document.querySelector('[data-do="present"]').focus();
+}
+function outcome(){
+  if(state.answered){state.answered=false;review("Question reopened.");return;}
+  state.stage="outcome";
+  paint("brief",bar("Follow-up","review")+pad(heading("After the visit","Did you get an answer?")+
+  `<p class="soft">${esc(state.question)||"Your question is blank. Go back to add it."}</p>
+  <div class="stack">${state.question.trim()?button("answered","Yes, mark answered"):""}
+  ${button("open","Keep it open","secondary")}</div><p class="desc">An open question stays in this demo’s brief. You can change your mind.</p>`));
+}
+function timeline(focus=false){
+  const item = (date,text,cls="") => `<div class="event ${cls}"><small>${date}</small><p>${text}</p></div>`;
+  const reply=state.note?
+    "You recorded two moments on the stairs. You described Thursday as “"+options[state.note.feeling].toLowerCase()+"”. The circumstances may differ.":
+    "I found one stair note from Monday. There’s no second check-in to compare yet.";
+  paint("timeline",bar("9–12 June")+pad(
+    heading("My timeline","This week")+
+    `<div class="response"><div class="row">${icon("right",16)} <span class="over">Ask Sage · Scripted</span></div>
+    ${state.ask?`<p>${reply}</p><small>Based on ${state.note?2:1} personal note${state.note?"s":""} below. Files excluded.</small>${button("ask","Close response","")}`:
+    button("ask","What changed on the stairs? "+icon("right"),"")}</div>
+    <div class="timeline">
+    ${state.note?item("Thu 12 Jun · My note",observation()):item("Thu 12 Jun · No check-in","No new stair note yet.")}
+    ${item("Mon 9 Jun · My note",original)}
+    ${item("Mon 9 Jun · My priority","I want to use the station stairs again.")}
+    </div>
+    ${button("pin","Use Monday’s note "+icon("right"),"linebutton")}
+    <small>Adds it to your private visit draft.</small>`),focus);
+}
+function files(mode="home",focus=false){
+  clearTimeout(timer);revision++;
+  const filebar=bar(icon("lock",15)+" Private",mode==="home"?null:"files");
+  const paper=`<div class="paper"><div class="row">${icon("file",23)} <b>Visit notes</b></div>
+  <small>6 June · Sample letter · Page 1</small><hr class="rule">
+  <p class="small">For our next conversation</p>
+  <blockquote><mark>${excerpt}</mark></blockquote></div>`;
+  let body="";
+  if(mode==="home"){
+    body=heading("My files","Visit letters")+
+      (state.fileVisible?paper+
+        `<p class="desc">${state.source?"You selected this line for the draft. You decide if it appears at the visit.":"Only this excerpt is available for review. You decide whether Sage can use it."}</p>
+        ${button("inspect",state.source?"Review permission":"Check the excerpt "+icon("right"))}`:
+        '<p class="desc">No letters in this example. Try adding a sample below.</p>')+
+      button("import",icon("plus")+" Try a sample upload","linebutton")+
+      '<small>Simulation only. No files are opened.</small>';
+  }else if(mode==="inspect"){
+    body=heading("Review source","Use this line?")+paper+
+      '<p class="desc">The highlighted sentence is the entire selection. Only the private draft can use it. The rest of this file stays out.</p>'+
+      `<div class="stack">${button("allow","Use excerpt in draft")}${button("revoke",state.source?"Remove from draft":"Keep it private","secondary")}
+      ${button("forget","Remove sample letter","text")}</div>`;
+  }else if(mode==="import"){
+    body=heading("Offline simulation","Try an import")+
+    '<p class="desc">Replace the sample with a fresh copy. You’ll review access again. Pick a simulated result.</p>'+
+    `<div class="stack">${button("load","Readable sample")}${button("fail","Unreadable page","secondary")}${button("offline","Offline attempt","secondary")}</div>`;
+  }else if(mode==="waiting"){
+    body=heading("Sample import","Checking sample…")+
+    '<p role="status" class="desc">Preparing a fictional excerpt. Nothing is being uploaded.</p>'+button("files","Cancel","secondary");
+  }else{
+    body=heading("Simulation",mode==="offline"?"You’re offline":"Page unreadable")+
+    '<p class="desc">No changes made. Your previous selection is intact. Retry with the readable example or return to files.</p>'+
+    button("load","Retry readable sample")+button("files","Cancel","text");
+  }
+  paint("files",filebar+pad(body),focus);
+}
+function select(key){
+  if(key!==2 && $("files").querySelector('[role="status"]')) files();
+  document.querySelectorAll(".lane").forEach((el,i)=>el.classList.toggle("current",i===key));
+  document.querySelectorAll(".tabs button").forEach((el,i)=>el.setAttribute("aria-pressed",String(i===key)));
+}
+function useDraft(message){
+  select(0);
+  review(message);
+}
+function reset(focus){
+  state=initial();
+  select(0);home(focus);timeline();files();
+}
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="note")state.draft=el.value;
+  if(el.id==="question"){
+    if(el.value!==state.question)state.answered=false;
+    state.question=el.value;
+    $("qerror").textContent="";
+    document.querySelector('[data-do="outcome"]').textContent="After the visit";
+  }
+  if(["includeFile","includeOld","includeNew"].includes(el.id))state[el.id]=el.checked;
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("presentation").hidden)leave();
+});
+document.addEventListener("click",e=>{
+  const target=e.target.closest("button[data-do]");
+  if(!target||!target.isConnected)return;
+  const action=target.dataset.do;
+  const key=Number(target.dataset.key);
+  switch(action){
+    case "tab": select(key);break;
+    case "reset": reset(true);break;
+    case "home": home();break;
+    case "choose": state.feeling=key;state.draft="";compose();break;
+    case "edit": state.feeling=state.note.feeling;state.draft=state.note.body;compose();break;
+    case "remove": state.note=null;state.includeNew=false;timeline();home(true,"Note removed from this demo.");break;
+    case "feeling":
+      state.feeling=key;
+      document.querySelectorAll('[data-do="feeling"]').forEach((el,i)=>el.setAttribute("aria-pressed",String(key===i)));break;
+    case "sample":
+      state.draft=sample[state.feeling];$("note").value=state.draft;$("note").focus();break;
+    case "save":
+      if(!state.draft.trim()){
+        $("validation").textContent="Add a fictional detail or use the sample transcript.";
+        $("note").focus();break;
+      }
+      state.note={feeling:state.feeling,body:state.draft.trim()};
+      state.includeNew=false;
+      timeline();review("Note saved in this tab. Choose whether to show it.");break;
+    case "review": review();break;
+    case "present":
+      if($("files").querySelector('[role="status"]'))files();
+      present();break;
+    case "close": leave();break;
+    case "outcome": outcome();break;
+    case "answered": case "open":
+      state.answered=action==="answered";review(state.answered?"Question marked answered.":"Kept open for your next visit.");break;
+    case "ask": state.ask=!state.ask;timeline(true);break;
+    case "pin": state.includeOld=true;useDraft("Monday’s note selected. Uncheck it below to exclude it.");break;
+    case "files": files("home",true);break;
+    case "inspect": case "import": files(action,true);break;
+    case "load": case "fail": case "offline":{
+      files("waiting",true);
+      const rev=revision;
+      timer=setTimeout(()=>{
+        if(rev!==revision)return;
+        if(action==="load"){
+          state.fileVisible=true;
+          state.source=state.includeFile=false;
+          if(state.stage==="review")reviewQuietly();
+          files("inspect",!$("study").hidden && $("files").offsetWidth>0);
+        }else files(action,true);
+      },700);break;
+    }
+    case "allow": state.source=true;files();useDraft("Excerpt available. Check it only if you want it shown.");break;
+    case "revoke": case "forget":
+      state.source=state.includeFile=false;
+      if(action==="forget")state.fileVisible=false;
+      if(state.stage==="review")reviewQuietly();
+      files("home",true);break;
+  }
+});
+function reviewQuietly(){
+  review("",false);
+}
+reset(false);
+})();
+</script>
+</body>
+</html>
